@@ -85,6 +85,17 @@ const font64 = (f) => readFileSync(new URL(`../assets/fonts/${f}`, import.meta.u
 const FACES = `@font-face{font-family:Nunito;src:url(data:font/woff2;base64,${font64("nunito.woff2")}) format('woff2');font-weight:200 1000}` +
   `@font-face{font-family:Caveat;src:url(data:font/woff2;base64,${font64("caveat.woff2")}) format('woff2');font-weight:700}`;
 
+// Language colours too dark to see on the dark card are mixed toward white.
+function visible(hex, t) {
+  const h = /^#[0-9a-f]{6}$/i.test(hex) ? hex : "#94A3B8";
+  if (t !== "dark") return h;
+  const rgb = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+  if (lum >= 0.3) return h;
+  const mix = rgb.map((v) => Math.round(v + (255 - v) * 0.45).toString(16).padStart(2, "0"));
+  return "#" + mix.join("");
+}
+
 function card(s, t) {
   const c = THEMES[t];
   const W = 1200, H = 300;
@@ -108,13 +119,13 @@ function card(s, t) {
   let off = 0;
   const bar = s.top.map((l) => {
     const w = (l.pct / 100) * LW;
-    const seg = `<rect x="${(LX + off).toFixed(1)}" y="104" width="${Math.max(w, 0).toFixed(1)}" height="12" fill="${esc(l.color)}"/>`;
+    const seg = `<rect x="${(LX + off).toFixed(1)}" y="104" width="${Math.max(w, 0).toFixed(1)}" height="12" fill="${esc(visible(l.color, t))}"/>`;
     off += w;
     return seg;
   }).join("");
   const legend = s.top.map((l, k) => {
     const x = LX + (k % 2) * 220, y = 156 + Math.floor(k / 2) * 34;
-    return `<g class="in" style="animation-delay:${(0.55 + k * 0.07).toFixed(2)}s"><circle cx="${x + 6}" cy="${y - 5}" r="6" fill="${esc(l.color)}"/>
+    return `<g class="in" style="animation-delay:${(0.55 + k * 0.07).toFixed(2)}s"><circle cx="${x + 6}" cy="${y - 5}" r="6" fill="${esc(visible(l.color, t))}"/>
 <text x="${x + 20}" y="${y}" font-family="${FONT}" font-size="15" fill="${c.text}">${esc(l.name)}</text>
 <text x="${x + 200}" y="${y}" text-anchor="end" font-family="${MONO}" font-size="13" fill="${c.muted}">${l.pct.toFixed(1)}%</text></g>`;
   }).join("\n");
