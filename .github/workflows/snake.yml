@@ -1,17 +1,41 @@
-name: Generate contribution snake
+name: Update profile assets
 
+# Builds the contribution snake and the stats card, then publishes both to the
+# `output` branch that the README reads from. No third-party stats service needed.
 on:
   schedule:
     - cron: "17 0 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/profile-stats.mjs"
+      - ".github/workflows/snake.yml"
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate stats card
+        run: node scripts/profile-stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+          OUT_DIR: dist
+
       - name: Generate snake animations
         uses: Platane/snk@v3
         with:
@@ -19,6 +43,7 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
       - name: Publish to output branch
         uses: peaceiris/actions-gh-pages@v4
         with:
