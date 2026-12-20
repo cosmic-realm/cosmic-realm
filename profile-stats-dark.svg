@@ -30,8 +30,8 @@
 <text x="458" y="230" font-family="Nunito,'Segoe UI',Ubuntu,Arial,sans-serif" font-size="34" font-weight="800" fill="#F8FAFC">4</text>
 <text x="458" y="252" font-family="Nunito,'Segoe UI',Ubuntu,Arial,sans-serif" font-size="13" fill="#94A3B8">0 stars · 0 followers</text></g>
 <rect x="720" y="104" width="432" height="12" rx="6" fill="#1E293B"/>
-<g clip-path="url(#bar)"><g class="gx"><rect x="720.0" y="104" width="215.1" height="12" fill="#012456"/><rect x="935.1" y="104" width="122.9" height="12" fill="#b07219"/><rect x="1058.0" y="104" width="66.8" height="12" fill="#f1e05a"/><rect x="1124.8" y="104" width="19.4" height="12" fill="#89e051"/><rect x="1144.1" y="104" width="7.9" height="12" fill="#e34c26"/></g></g>
-<g class="in" style="animation-delay:0.55s"><circle cx="726" cy="151" r="6" fill="#012456"/>
+<g clip-path="url(#bar)"><g class="gx"><rect x="720.0" y="104" width="215.1" height="12" fill="#7387a2"/><rect x="935.1" y="104" width="122.9" height="12" fill="#b07219"/><rect x="1058.0" y="104" width="66.8" height="12" fill="#f1e05a"/><rect x="1124.8" y="104" width="19.4" height="12" fill="#89e051"/><rect x="1144.1" y="104" width="7.9" height="12" fill="#e34c26"/></g></g>
+<g class="in" style="animation-delay:0.55s"><circle cx="726" cy="151" r="6" fill="#7387a2"/>
 <text x="740" y="156" font-family="Nunito,'Segoe UI',Ubuntu,Arial,sans-serif" font-size="15" fill="#F8FAFC">PowerShell</text>
 <text x="920" y="156" text-anchor="end" font-family="Nunito,'Segoe UI',Ubuntu,Arial,sans-serif" font-size="13" fill="#94A3B8">49.8%</text></g>
 <g class="in" style="animation-delay:0.62s"><circle cx="946" cy="151" r="6" fill="#b07219"/>
